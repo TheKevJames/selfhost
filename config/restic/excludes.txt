@@ -2,8 +2,8 @@
 
 # Regenerable Immich derivatives -- rebuilt from the originals on demand, so
 # there is no point paying to store them off-site.
-/mnt/4tb/backup/library/encoded-video
-/mnt/4tb/backup/library/thumbs
+/mnt/1tb/backup/library/encoded-video
+/mnt/1tb/backup/library/thumbs
 
 # Live monitoring data, not worth storing.
 **/data/beszel
