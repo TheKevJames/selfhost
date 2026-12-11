@@ -27,6 +27,12 @@ services:
       - ./data/bazarr:/config:Z
       - /mnt/4tb/movies:/data/media/movies
       - /mnt/4tb/shows:/data/media/shows
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:6767/ping || curl -fsS http://localhost:6767 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
 
   beszel:
     container_name: beszel
@@ -125,6 +131,12 @@ services:
     security_opt:
       - no-new-privileges:true
     stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:3000 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
 
   bookorbit-postgres:
     container_name: bookorbit-postgres
@@ -151,6 +163,7 @@ services:
     restart: unless-stopped
     volumes:
       - ./data/cloudflared:/home/nonroot/.cloudflared:Z
+    # TODO: healthcheck
 
   docker-socket-proxy:
     container_name: docker-socket-proxy
@@ -164,6 +177,12 @@ services:
       - TASKS=0
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:2375/version || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
   dolce:
     container_name: dolce
@@ -180,8 +199,12 @@ services:
       - DOLCE_MULTIPLIER=1
       - DOLCE_MIN_TIMEOUT=30
       - TZ=Etc/UTC
+    depends_on:
+      docker-socket-proxy:
+        condition: service_healthy
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
+    # TODO: healthcheck
 
   fava:
     container_name: fava
@@ -190,6 +213,12 @@ services:
     restart: unless-stopped
     volumes:
       - /mnt/1tb/sync/finance:/data/finance
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:5000 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
   gerbera:
     container_name: gerbera
@@ -208,6 +237,12 @@ services:
       - /mnt/4tb/movies:/content/movies:ro
       - /mnt/4tb/shows:/content/shows:ro
       - gerbera:/var/run/gerbera
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:49152 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
 
   homepage:
     container_name: homepage
@@ -220,6 +255,12 @@ services:
     volumes:
       - /mnt/ssd:/mnt/ssd
       - ./config/homepage:/app/config:Z
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:3000 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
 
   immich-machine-learning:
     container_name: immich-machine-learning
@@ -276,8 +317,10 @@ services:
       - /mnt/1tb/backup/library-bigfiles-chris:/mnt/bigfiles-chris:ro
       - /etc/localtime:/etc/localtime:ro
     depends_on:
-      - immich-postgres
-      - immich-redis
+      immich-postgres:
+        condition: service_healthy
+      immich-redis:
+        condition: service_healthy
     healthcheck:
       disable: false
 
@@ -334,6 +377,12 @@ services:
       - ./config/n8n:/files
       - ./data/n8n/data:/home/node/.n8n
       - ./data/n8n/files:/home/node/.n8n-files
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:5678/healthz || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
 
   n8n-runners:
     container_name: n8n-runners
@@ -344,7 +393,9 @@ services:
       - N8N_RUNNERS_AUTO_SHUTDOWN_TIMEOUT=0
       - N8N_RUNNERS_TASK_BROKER_URI=http://n8n:5679
     depends_on:
-      - n8n
+      n8n:
+        condition: service_healthy
+    # TODO: healthcheck
 
   prowlarr:
     container_name: prowlarr
@@ -359,6 +410,12 @@ services:
       - UMASK=002
     volumes:
       - ./data/prowlarr:/config:Z
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9696/ping || curl -fsS http://localhost:9696 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
 
   qbittorrent:
     container_name: qbittorrent
@@ -374,6 +431,12 @@ services:
     volumes:
       - /mnt/4tb/torrents:/data/torrents
       - ./data/qbittorrent:/config:Z
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8089 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
 
   radarr:
     container_name: radarr
@@ -390,6 +453,12 @@ services:
       - /mnt/4tb/torrents:/data/torrents
       - /mnt/4tb/movies:/data/media/movies
       - ./data/radarr:/config:Z
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:7878/ping || curl -fsS http://localhost:7878 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
 
   sonarr:
     container_name: sonarr
@@ -406,6 +475,12 @@ services:
       - /mnt/4tb/torrents:/data/torrents
       - /mnt/4tb/shows:/data/media/shows
       - ./data/sonarr:/config:Z
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8989/ping || curl -fsS http://localhost:8989 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
 
   syncthing:
     container_name: syncthing
@@ -427,6 +502,12 @@ services:
       - /mnt/1tb/backup:/data/backup
       - /mnt/1tb/sync:/data/sync
       - ./data/syncthing:/config:Z
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8384 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
 
   unpackerr:
     container_name: unpackerr
@@ -440,6 +521,7 @@ services:
     volumes:
       - /mnt/4tb/torrents:/data/torrents
       - ./config/unpackerr:/config:Z
+    # TODO: healthcheck
 
 # Persistent app state lives under ./data; these named volumes
 # hold only regenerable caches / runtime scratch and are intentionally excluded
