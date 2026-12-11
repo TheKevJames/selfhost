@@ -83,7 +83,7 @@ services:
 
   bookorbit:
     container_name: bookorbit
-    image: ghcr.io/bookorbit/bookorbit:3.11.0
+    image: ghcr.io/bookorbit/bookorbit:3.12.0
     restart: unless-stopped
     init: true
     ports:
