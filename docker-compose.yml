@@ -90,7 +90,7 @@ services:
       - 3000:3000/tcp
     env_file:
       - ./secrets/bookorbit.env
-      - ./secrets/bookorbit_postgres.env
+      - ./secrets/postgres.env
     environment:
       - APP_URL=https://bookorbit.thekev.in
       - BOOKS_HOST_PATH=/books
@@ -101,12 +101,13 @@ services:
       - NODE_MAX_OLD_SPACE_SIZE=2048
       - PGID=1000
       - PORT=3000
-      - POSTGRES_HOST=bookorbit-postgres
+      - POSTGRES_DB=bookorbit
+      - POSTGRES_HOST=postgres
       - POSTGRES_PORT=5432
       - PUID=1000
       - TZ=Etc/UTC
     depends_on:
-      bookorbit-postgres:
+      postgres:
         condition: service_healthy
     volumes:
       - ./data/bookorbit/app:/data
@@ -125,24 +126,6 @@ services:
     security_opt:
       - no-new-privileges:true
     stop_grace_period: 30s
-
-  bookorbit-postgres:
-    container_name: bookorbit-postgres
-    image: docker.io/pgvector/pgvector:pg18
-    restart: unless-stopped
-    env_file:
-      - ./secrets/bookorbit_postgres.env
-    environment:
-      - PGDATA=/var/lib/postgresql/data/pgdata
-    volumes:
-      - ./data/bookorbit/db:/var/lib/postgresql/data
-    healthcheck:
-      test:
-        ["CMD-SHELL", 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 20s
 
   cloudflared:
     container_name: cloudflared
