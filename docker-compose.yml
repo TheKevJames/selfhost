@@ -394,11 +394,18 @@ services:
     restart: unless-stopped
     ports:
       - 7878:7878/tcp
+    env_file:
+      - ./secrets/postgres.env
     environment:
+      - RADARR__POSTGRES__MAINDB=radarr-main
+      - RADARR__POSTGRES__LOGDB=radarr-logs
       - PGID=1000
       - PUID=1000
       - TZ=Etc/UTC
       - UMASK=002
+    depends_on:
+      postgres:
+        condition: service_healthy
     volumes:
       - /mnt/4tb/torrents:/data/torrents
       - /mnt/4tb/movies:/data/media/movies

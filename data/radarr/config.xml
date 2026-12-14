@@ -6,6 +6,7 @@
   <LaunchBrowser>True</LaunchBrowser>
   <ApiKey>578afa5f7a144ceb8603ed562c3bc247</ApiKey>
   <AuthenticationMethod>External</AuthenticationMethod>
+  <AuthenticationRequired>Enabled</AuthenticationRequired>
   <Branch>master</Branch>
   <LogLevel>info</LogLevel>
   <SslCertPath></SslCertPath>
@@ -14,7 +15,6 @@
   <InstanceName>Radarr</InstanceName>
   <UpdateMechanism>Docker</UpdateMechanism>
   <AnalyticsEnabled>False</AnalyticsEnabled>
-  <AuthenticationRequired>DisabledForLocalAddresses</AuthenticationRequired>
-  <AllowedHosts></AllowedHosts>
+  <AllowedHosts>radarr.thekev.in,radarr</AllowedHosts>
   <TrustedNetworks></TrustedNetworks>
 </Config>
