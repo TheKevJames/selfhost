@@ -18,7 +18,11 @@ services:
     restart: unless-stopped
     ports:
       - 6767:6767/tcp
+    env_file:
+      - ./secrets/postgres.env
     environment:
+      - POSTGRES_ENABLED=true
+      - POSTGRES_DATABASE=bazarr
       - PGID=1000
       - PUID=1000
       - TZ=Etc/UTC
@@ -102,8 +106,6 @@ services:
       - PGID=1000
       - PORT=3000
       - POSTGRES_DB=bookorbit
-      - POSTGRES_HOST=postgres
-      - POSTGRES_PORT=5432
       - PUID=1000
       - TZ=Etc/UTC
     depends_on:
