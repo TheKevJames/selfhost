@@ -417,11 +417,18 @@ services:
     restart: unless-stopped
     ports:
       - 8989:8989/tcp
+    env_file:
+      - ./secrets/postgres.env
     environment:
+      - SONARR__POSTGRES__MAINDB=sonarr-main
+      - SONARR__POSTGRES__LOGDB=sonarr-logs
       - PGID=1000
       - PUID=1000
       - TZ=Etc/UTC
       - UMASK=002
+    depends_on:
+      postgres:
+        condition: service_healthy
     volumes:
       - /mnt/4tb/torrents:/data/torrents
       - /mnt/4tb/shows:/data/media/shows

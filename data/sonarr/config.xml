@@ -7,15 +7,15 @@
   <BindAddress>*</BindAddress>
   <ApiKey>327315a292434a5197e48d3c1c3ada09</ApiKey>
   <AuthenticationMethod>External</AuthenticationMethod>
+  <AuthenticationRequired>Enabled</AuthenticationRequired>
   <UpdateMechanism>Docker</UpdateMechanism>
   <LaunchBrowser>True</LaunchBrowser>
   <Branch>main</Branch>
   <InstanceName>Sonarr</InstanceName>
   <SyslogPort>514</SyslogPort>
   <AnalyticsEnabled>False</AnalyticsEnabled>
-  <AuthenticationRequired>DisabledForLocalAddresses</AuthenticationRequired>
   <SslCertPath></SslCertPath>
   <SslCertPassword></SslCertPassword>
-  <AllowedHosts></AllowedHosts>
+  <AllowedHosts>sonarr.thekev.in,sonarr</AllowedHosts>
   <TrustedNetworks></TrustedNetworks>
 </Config>
