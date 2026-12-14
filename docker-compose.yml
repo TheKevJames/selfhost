@@ -300,7 +300,11 @@ services:
     container_name: n8n
     image: docker.io/n8nio/n8n:3.6.2
     restart: unless-stopped
+    env_file:
+      - ./secrets/postgres.env
     environment:
+      - DB_TYPE=postgresdb
+      - DB_POSTGRESDB_DATABASE=n8n
       - GENERIC_TIMEZONE=Etc/UTC
       - EXECUTIONS_DATA_PRUNE=true
       - EXECUTIONS_DATA_MAX_AGE=168
@@ -313,11 +317,10 @@ services:
       - N8N_NATIVE_PYTHON_RUNNER=true
       - N8N_RUNNERS_AUTH_TOKEN=no-need-to-be-secret
       - N8N_RUNNERS_BROKER_LISTEN_ADDRESS=0.0.0.0
-      - N8N_RUNNERS_ENABLED=true
       - N8N_RUNNERS_MODE=external
+      - N8N_WEBHOOK_URL=https://n8n.thekev.in/
       - NODE_ENV=production
       - NODES_EXCLUDE="[]"
-      - WEBHOOK_URL=https://n8n.thekev.in/
     volumes:
       - ./config/n8n:/files
       - ./data/n8n/data:/home/node/.n8n
@@ -341,7 +344,7 @@ services:
     env_file:
       - ./secrets/postgres.env
     environment:
-      - POSTGRES_MULTIPLE_DATABASES="bazarr","bookorbit","prowlarr-main","prowlarr-logs","radarr-main","radarr-logs","sonarr-main","sonarr-logs"
+      - POSTGRES_MULTIPLE_DATABASES="bazarr","bookorbit","n8n","prowlarr-main","prowlarr-logs","radarr-main","radarr-logs","sonarr-main","sonarr-logs"
     volumes:
       - postgres:/var/lib/postgresql
       - ./bin/create-multiple-postgresql-databases.sh:/docker-entrypoint-initdb.d/create-multiple-postgresql-databases.sh
