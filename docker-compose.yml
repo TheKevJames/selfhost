@@ -346,6 +346,24 @@ services:
     depends_on:
       - n8n
 
+  postgres:
+    container_name: postgres
+    image: docker.io/pgvector/pgvector:1.0.0-pg18
+    restart: unless-stopped
+    env_file:
+      - ./secrets/postgres.env
+    environment:
+      - POSTGRES_MULTIPLE_DATABASES="bazarr","bookorbit","prowlarr-main","prowlarr-logs","radarr-main","radarr-logs","sonarr-main","sonarr-logs"
+    volumes:
+      - postgres:/var/lib/postgresql
+      - ./bin/create-multiple-postgresql-databases.sh:/docker-entrypoint-initdb.d/create-multiple-postgresql-databases.sh
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U "$${POSTGRES_USER}"']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
   prowlarr:
     container_name: prowlarr
     image: quay.io/linuxserver.io/prowlarr:3.1.0
@@ -447,3 +465,4 @@ services:
 volumes:
   gerbera: {}
   model-cache: {}
+  postgres: {}
