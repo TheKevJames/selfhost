@@ -169,11 +169,11 @@
         icon: postgres
         server: local
         container: immich-postgres
-    - BookOrbit Postgres:
-        description: SQL Database for BookOrbit
+    - Postgres:
+        description: SQL Database for Various Services
         icon: postgres
         server: local
-        container: bookorbit-postgres
+        container: postgres
     - Docker Socket Proxy:
         description: Restricted Docker API Proxy
         icon: mdi-docker
