@@ -5,7 +5,7 @@
   <EnableSsl>False</EnableSsl>
   <LaunchBrowser>True</LaunchBrowser>
   <ApiKey>050f6775cc2a4262b88db6417a832402</ApiKey>
-  <AuthenticationMethod>forms</AuthenticationMethod>
+  <AuthenticationMethod>External</AuthenticationMethod>
   <AuthenticationRequired>DisabledForLocalAddresses</AuthenticationRequired>
   <Branch>master</Branch>
   <LogLevel>info</LogLevel>
@@ -15,6 +15,6 @@
   <InstanceName>Prowlarr</InstanceName>
   <UpdateMechanism>Docker</UpdateMechanism>
   <AnalyticsEnabled>False</AnalyticsEnabled>
-  <AllowedHosts></AllowedHosts>
+  <AllowedHosts>prowlarr.thekev.in,prowlarr</AllowedHosts>
   <TrustedNetworks></TrustedNetworks>
 </Config>

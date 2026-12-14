@@ -27,6 +27,9 @@ services:
       - PUID=1000
       - TZ=Etc/UTC
       - UMASK=002
+    depends_on:
+      postgres:
+        condition: service_healthy
     volumes:
       - ./data/bazarr:/config:Z
       - /mnt/4tb/movies:/data/media/movies
@@ -355,11 +358,18 @@ services:
     restart: unless-stopped
     ports:
       - 9696:9696/tcp
+    env_file:
+      - ./secrets/postgres.env
     environment:
+      - PROWLARR__POSTGRES__MAINDB=prowlarr-main
+      - PROWLARR__POSTGRES__LOGDB=prowlarr-logs
       - PGID=1000
       - PUID=1000
       - TZ=Etc/UTC
       - UMASK=002
+    depends_on:
+      postgres:
+        condition: service_healthy
     volumes:
       - ./data/prowlarr:/config:Z
 
