@@ -181,7 +181,7 @@ services:
 
   gerbera:
     container_name: gerbera
-    image: docker.io/gerbera/gerbera:3.3.0
+    image: docker.io/gerbera/gerbera:3.4.0
     command: gerbera -p 49152 -c /etc/gerbera/config.xml
     restart: unless-stopped
     cpus: 0.5
